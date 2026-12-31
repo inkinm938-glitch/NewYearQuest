@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодний квест для тебя ✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="gray-mode">
+
+    <!-- Контейнер для падающих снежинок (появится после 3 вопросов) -->
+    <div id="snow-container" class="hidden"></div>
+
+    <div class="container">
+        
+        <!-- ЭКРАН 0: Серый экран с 3 вопросами -->
+        <section id="gate-screen" class="card gray-card">
+            <div class="emoji-header">🔒 🧩 ❓</div>
+            <h1>Доступ закрыт</h1>
+            <p class="subtitle">Чтобы открыть новогодний сюрприз, ответь на 3 секретных вопроса:</p>
+
+            <div class="question-block">
+                <label for="q1-input">1. Какого числа мы начали встречаться?</label>
+                <input type="text" id="q1-input" placeholder="Например: 15 (или 15.05)">
+            </div>
+
+            <div class="question-block">
+                <label>2. Реши пример:</label>
+                <div class="math-box">
+                    <span>2</span>
+                                        <button type="button" id="math-sign">+</button>
+
+                    <span>2 =</span>
+                    <input type="text" id="q2-input" placeholder="?">
+                </div>
+            </div>
+
+            <div class="question-block">
+                <label for="q3-input">3. Cu + Ni + Ne = ?</label>
+                <input type="text" id="q3-input" placeholder="Введи число">
+            </div>
+
+            <p id="gate-error" class="error-text hidden"></p>
+            <button id="unlock-site-btn" class="gray-btn">Проверить ответы</button>
+        </section>
+
+        <!-- ЭКРАН 1: Новогоднее приветствие с сердцем -->
+        <section id="welcome-screen" class="card hidden heart-wrapper">
+            <div class="bg-heart">❤️</div>
+            <div class="love-badge">Будь счастлива ✨</div>
+            
+            <div class="welcome-content">
+                <div class="emoji-header">❄️ ✨ 🎁</div>
+                <h1>С Новым Годом, моя любимая!</h1>
+                <p class="subtitle">
+                    Я подготовил для тебя особенный зимний квест. 
+                    Тебя ждут <strong>7 увлекательных мини-игр</strong>. 
+                    За каждый пройденный уровень ты будешь открывать настоящий подарок!
+                </p>
+                <button id="start-btn" class="main-btn">Перейти к уровням ✨</button>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 2: Карта из 7 уровней -->
+        <section id="map-screen" class="card hidden">
+            <div class="love-badge small">Будь счастлива ❤️</div>
+            <h2>Карта подарков 🎄</h2>
+            <p class="subtitle">Проходи уровни по очереди, чтобы забрать все призы!</p>
+            <div id="levels-grid" class="levels-grid"></div>
+        </section>
+
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: Пароль для 7 уровня -->
+    <div id="password-modal" class="modal hidden">
+        <div class="modal-card">
+            <div class="emoji-header">🔐</div>
+            <h3>Секретный уровень 7</h3>
+            <p class="subtitle">Введи секретный пароль, чтобы открыть финальное испытание:</p>
+            <input type="password" id="level7-pass-input" placeholder="Введи пароль">
+            <p id="pass-error" class="error-text hidden">Неверный пароль! Попробуй ещё раз.</p>
+            <div class="modal-buttons">
+                <button id="submit-pass-btn" class="main-btn">Открыть</button>
+                <button id="close-pass-btn" class="secondary-btn">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: Мини-игра -->
+    <div id="game-modal" class="modal hidden">
+        <div class="modal-card game-modal-card">
+            <div class="modal-header">
+                <h3 id="game-title">Уровень 1</h3>
+                <button id="close-game-btn" class="close-x">✖</button>
+            </div>
+            <div id="game-area" class="game-area"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: Награда -->
+    <div id="reward-modal" class="modal hidden">
+        <div class="modal-card">
+            <div class="emoji-header">🎉 🎁 🎉</div>
+            <h3>Уровень пройден!</h3>
+            <p class="subtitle">Твой подарок открыт:</p>
+            <div id="reward-text" class="reward-box"></div>
+            <button id="close-reward-btn" class="main-btn">Забрать и продолжить ✨</button>
+        </div>
+    </div>
+
+    <!-- Подключаем главный скрипт -->
+     <script src="js/game1.js"></script>
+     <script src="js/game2.js"></script>
+     <script src="js/game3.js"></script>
+     <script src="js/game4.js"></script>
+     <script src="js/game5.js"></script>
+     <script src="js/game6.js"></script>
+     <script src="js/game7.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
